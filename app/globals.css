@@ -1,27 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg:        #0D0F0C;
+  --bg2:       #111209;
+  --bg3:       #161810;
+  --border:    #1E2118;
+  --gold:      #C4975A;
+  --gold-dim:  #7A5C2E;
+  --gold-hi:   #D4AA6A;
+  --text:      #E2DDD0;
+  --muted:     #4A4840;
+  --dim:       #282618;
+  --green:     #3A6840;
+  --red:       #683A3A;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
+html,
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "DM Mono", monospace;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+}
+
+::selection {
+  background-color: var(--gold-dim);
+  color: var(--text);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* Gold text gradient utility */
+.gold-text {
+  background: linear-gradient(135deg, #C4975A 0%, #D4AA6A 50%, #C4975A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Rainbowkit overrides */
+[data-rk] {
+  --rk-colors-accentColor: #C4975A !important;
+  --rk-colors-accentColorForeground: #0D0F0C !important;
+  --rk-colors-modalBackground: #111209 !important;
+  --rk-colors-modalBorder: #1E2118 !important;
+  --rk-colors-modalText: #E2DDD0 !important;
+  --rk-colors-modalTextSecondary: #4A4840 !important;
+  --rk-colors-menuItemBackground: #161810 !important;
+  --rk-colors-closeButton: #4A4840 !important;
+  --rk-colors-closeButtonBackground: #1E2118 !important;
+  --rk-colors-generalBorder: #1E2118 !important;
+  --rk-colors-generalBorderDim: #1E2118 !important;
+}
+
+/* Progress bar base */
+.progress-bar {
+  height: 2px;
+  background: var(--border);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 1px;
+  transition: width 0.4s ease;
 }
